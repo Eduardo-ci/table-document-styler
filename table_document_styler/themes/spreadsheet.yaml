@@ -1,0 +1,23 @@
+name: spreadsheet
+colors:
+  background: "#EDF2ED"
+  header_background: "#DFEBDE"
+  header_text: "#193C2C"
+  accent: "#23633D"
+  border: "#B8C8B8"
+  divider: "#B8C8B8"
+  selected: "#E0EEDC"
+typography:
+  font_family: "Liberation Sans, Arial, sans-serif"
+  heading_size: 20
+  line_height: 1.25
+spacing:
+  cell_padding_horizontal: 8
+  cell_padding_vertical: 5
+  row_height: 24
+  header_height: 28
+components:
+  grid: full
+  sticky: true
+  freeze_header: true
+  filter: true

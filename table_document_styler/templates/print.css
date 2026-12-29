@@ -1,0 +1,40 @@
+{% if not pdf %}@media print { {% endif %}
+@page {
+  size: {{ page.size }} {{ page.orientation }};
+  margin: {% for margin in page.margins %}{{ margin }}mm {% endfor %};
+  {% if pdf %}
+    {% if ctx.document.header or ctx.document.logo %}
+    @top-center { content: element(pageHeader); width: 100%; vertical-align: middle; }
+    {% endif %}
+    {% if ctx.document.footer %}
+    @bottom-left { content: {{ css_text(ctx.document.footer) }}; font-size: 8pt; }
+    {% endif %}
+    {% if ctx.page_numbers %}@bottom-right { content: counter(page); font-size: 8pt; }{% endif %}
+  {% endif %}
+}
+.theme-{{ ctx.style }} {
+  {% for key, value in print_colors.items() %}--c-{{ key|replace('_','-') }}:{{ value }};
+  {% endfor %}
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+{% if pdf %}
+.page-header { position: running(pageHeader); margin: 0; font-size: 8pt; }
+.page-header p { margin: 0; }
+.page-footer { display: none; }
+{% endif %}
+{% if not pdf %}
+}
+{% endif %}

@@ -1,0 +1,20 @@
+name: analytical
+colors:
+  background: "#E9F1EF"
+  header_background: "#173E3C"
+  header_text: "#FFFFFF"
+  accent: "#16635E"
+  even: "#F3F8F7"
+  selected: "#D8EBE7"
+  divider: "#C5DAD7"
+typography:
+  heading_size: 23
+  numeric_family: "DejaVu Sans Mono, monospace"
+  letter_spacing: 0.15
+spacing:
+  cell_padding_horizontal: 10
+  cell_padding_vertical: 7
+  row_height: 27
+components:
+  status_badges: true
+  grid: horizontal

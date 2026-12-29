@@ -1,0 +1,17 @@
+name: zebra
+colors:
+  background: "#EAEFF7"
+  header_background: "#283F62"
+  header_text: "#FFFFFF"
+  accent: "#365C96"
+  even: "#EAF1FC"
+  odd: "#FFFFFF"
+  divider: "#D8E4F7"
+typography:
+  font_size: 10.5
+  heading_size: 23
+spacing:
+  cell_padding_horizontal: 13
+  cell_padding_vertical: 10
+components:
+  grid: horizontal

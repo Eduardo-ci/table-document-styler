@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "table-document-styler"
+version = "0.1.0"
+description = "Turn structured data into styled HTML, PDF, Word and Excel documents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "Babel>=2.15,<3", "beautifulsoup4>=4.12,<5", "defusedxml>=0.7,<1",
+    "Jinja2>=3.1.6,<4", "markdown-it-py>=3,<5", "openpyxl>=3.1,<4",
+    "Pillow>=11,<14", "python-docx>=1.2,<2", "PyYAML>=6,<7", "xlrd>=2,<3",
+]
+
+[project.optional-dependencies]
+pdf = ["WeasyPrint>=70,<71", "pypdf>=5,<8"]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1", "build>=1,<2", "twine>=6,<7", "xlwt==1.3.0"]
+preview = ["playwright>=1.51,<2"]
+
+[project.scripts]
+table-document-styler = "table_document_styler.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["table_document_styler*"]
+
+[tool.setuptools.package-data]
+table_document_styler = ["themes/*.yaml", "templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

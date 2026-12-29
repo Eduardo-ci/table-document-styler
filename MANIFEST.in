@@ -1,0 +1,5 @@
+include SKILL.md CHANGELOG.md requirements.txt
+recursive-include references *.md
+recursive-include scripts *.py
+recursive-include examples *.csv *.json *.md *.yaml *.png *.html *.pdf *.docx *.xlsx
+recursive-include assets/previews *.html *.png

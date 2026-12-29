@@ -1,0 +1,2337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Document Styler · Style catalog</title>
+<style>.theme-analytical {
+--c-background:#E9F1EF;
+--c-surface:#FFFFFF;
+--c-table:#FFFFFF;
+--c-header-background:#173E3C;
+--c-header-text:#FFFFFF;
+--c-even:#F3F8F7;
+--c-odd:#FFFFFF;
+--c-text:#23262D;
+--c-secondary:#515767;
+--c-border:#CBD0D8;
+--c-divider:#C5DAD7;
+--c-accent:#16635E;
+--c-info:#23518C;
+--c-success:#146246;
+--c-warning:#805000;
+--c-error:#A72C41;
+--c-hover:#EEF3FA;
+--c-focus:#245A9C;
+--c-selected:#D8EBE7;
+--c-active:#D4E1F3;
+--c-disabled:#687181;
+  --body-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", "\41 \72 \69 \61 \6c ", sans-serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 \20 \4d \6f \6e \6f ", monospace;
+  --font-size: 10pt;
+  --heading-size: 23pt;
+  --weight: 700;
+  --line: 1.45;
+  --tracking: 0.15px;
+  --inset: 26px;
+  --gx: 10px;
+  --gy: 7px;
+  --gap: 20px;
+  --row: 27px;
+  --head: 36px;
+  --radius: 0px;
+  --shadow: 0px;
+  --rule: 1px;
+  --vertical-rule: 0px;
+  --cell-min: 85px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c-background); color: var(--c-text); font-family: var(--body-font); }
+.document { background: var(--c-surface); color: var(--c-text); font: var(--font-size)/var(--line) var(--body-font); }
+.document p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 var(--gap); }
+.document h1, .document h2, .document h3, .document h4, .document h5, .document h6 {
+  font-family: var(--heading-font); line-height: 1.2; margin: 0 0 .44em;
+  overflow-wrap: anywhere;
+}
+.document h1, .catalog .document h3 { font-size: var(--heading-size); }
+.subtitle, .description, .byline, .note, .page-footer { color: var(--c-secondary); }
+.subtitle { font-size: 1.16em; }
+.page-header { margin-bottom: var(--gap); }
+.page-header p { margin: 0; }
+.picture { display: block; max-width: 100%; height: auto; object-fit: contain; }
+.picture.align-center { margin-inline: auto; }
+.picture.align-right { margin-left: auto; }
+.document > .picture, section > .picture { margin-bottom: var(--gap); }
+.page-footer { border-top: 1px solid var(--c-divider); padding-top: .65em; white-space: pre-wrap; }
+.table-region { margin-bottom: var(--gap); }
+table { border-spacing: 0; table-layout: fixed; width: 100%; background: var(--c-table); }
+caption { text-align: left; font-weight: 700; padding: .55em var(--gx); color: var(--c-accent); }
+th, td { padding: var(--gy) var(--gx); vertical-align: var(--vertical-align); }
+th { background: var(--c-header-background); color: var(--c-header-text); text-align: left;
+     font-weight: var(--weight); letter-spacing: var(--tracking); height: var(--head); }
+td { white-space: var(--wrap); height: var(--row); background: var(--c-odd); }
+tr.even td { background: var(--c-even); }
+th, td { border-bottom: var(--rule) solid var(--c-divider);
+         border-right: var(--vertical-rule) solid var(--c-border); overflow-wrap: anywhere; }
+th:first-child, td:first-child { border-left: var(--vertical-rule) solid var(--c-border); }
+.group-row th, .group-head th, .subtotal td, .total td {
+  color: var(--c-text); background: var(--c-selected); font-weight: 700;
+}
+.total td { border-top: 2px solid var(--c-accent); }
+.numeric { font-family: var(--numeric-font); font-variant-numeric: tabular-nums; }
+.align-left { text-align: left; }
+.align-center { text-align: center; }
+.align-right { text-align: right; }
+.status { font-weight: 700; }
+.state-info { color: var(--c-info); }
+.state-success { color: var(--c-success); }
+.state-warning { color: var(--c-warning); }
+.state-error { color: var(--c-error); }
+hr { border: 0; border-top: 1px solid var(--c-divider); margin: var(--gap) 0; }
+@media screen {
+  .document { max-width: 1150px; padding: clamp(12px, 3vw, var(--inset)); margin: 24px auto;
+              border-radius: var(--radius); }
+  .table-region { overflow: auto; border-radius: var(--radius);
+                  box-shadow: 0 3px var(--shadow) rgba(12, 20, 38, .13); }
+  .sticky { max-height: 65vh; }
+  .sticky thead { position: sticky; top: 0; z-index: 2; background: var(--c-header-background); }
+  .sticky thead th { background: var(--c-header-background); color: var(--c-header-text); }
+  table { table-layout: auto; }
+  th, td { min-width: var(--cell-min); max-width: var(--cell-max); }
+  .status { border: 1px solid currentColor; border-radius: var(--radius); padding: .13em .4em; }
+  tr[data-row]:hover td { background: var(--c-hover); }
+  th[aria-sort] { box-shadow: inset 0 -3px currentColor; }
+  button, input { color: inherit; font: inherit; }
+  button { border: 1px solid transparent; background: transparent; text-align: inherit;
+           padding: 0 .25em; cursor: pointer; min-height: 24px; min-width: 24px; }
+  button:hover { text-decoration: underline; }
+  button:active, th[aria-sort] button:focus-visible { background: var(--c-active); color: var(--c-text); }
+  button:disabled, input:disabled { color: var(--c-disabled); cursor: default; }
+  :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+  th button:focus-visible { outline-color: currentColor; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65em; margin-bottom: .65em; }
+  .controls label { display: flex; flex-wrap: wrap; align-items: center; gap: .45em; }
+  .controls input { background: var(--c-table); border: 1px solid var(--c-secondary);
+                   border-radius: var(--radius); padding: .35em .55em; max-width: 100%; }
+  .catalog { background: #eeedf0; }
+  .catalog-intro { max-width: 1150px; padding: 38px 22px 6px; margin: auto; color: #241e36; }
+  .catalog-intro h1 { font: 700 clamp(28px, 6vw, 62px)/1.04 Georgia, serif; margin: .25em 0; }
+  .catalog-label, .catalog .document .specimen-label {
+    font: 700 .85rem/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .12em;
+  }
+  .catalog .document .specimen-label { color: var(--c-accent); margin-bottom: 1.1em; }
+  .catalog nav { display: flex; gap: .5em; flex-wrap: wrap; }
+  .catalog nav a { border: 1px solid #7b6897; padding: .35em .6em; color: #39295c; }
+  @media (max-width: 1198px) { .document { margin-inline: 12px; } }
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-analytical {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+
+.theme-bordered {
+--c-background:#EFEEEA;
+--c-surface:#FFFFFF;
+--c-table:#FFFFFF;
+--c-header-background:#E5E0D6;
+--c-header-text:#302820;
+--c-even:#FFFFFF;
+--c-odd:#FFFFFF;
+--c-text:#23262D;
+--c-secondary:#515767;
+--c-border:#A29A8C;
+--c-divider:#A29A8C;
+--c-accent:#704723;
+--c-info:#23518C;
+--c-success:#146246;
+--c-warning:#805000;
+--c-error:#A72C41;
+--c-hover:#EEF3FA;
+--c-focus:#245A9C;
+--c-selected:#DFE9F8;
+--c-active:#D4E1F3;
+--c-disabled:#687181;
+  --body-font: "\4c \69 \62 \65 \72 \61 \74 \69 \6f \6e \20 \53 \61 \6e \73 ", "\41 \72 \69 \61 \6c ", sans-serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --font-size: 10pt;
+  --heading-size: 22pt;
+  --weight: 700;
+  --line: 1.45;
+  --tracking: 0px;
+  --inset: 26px;
+  --gx: 10px;
+  --gy: 8px;
+  --gap: 20px;
+  --row: 32px;
+  --head: 36px;
+  --radius: 0px;
+  --shadow: 0px;
+  --rule: 1px;
+  --vertical-rule: 1px;
+  --cell-min: 85px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-bordered {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+
+.theme-compact {
+--c-background:#ECEAE5;
+--c-surface:#FFFFFF;
+--c-table:#FFFFFF;
+--c-header-background:#E4E1D9;
+--c-header-text:#20252D;
+--c-even:#F9F8F5;
+--c-odd:#FFFFFF;
+--c-text:#23262D;
+--c-secondary:#515767;
+--c-border:#CBD0D8;
+--c-divider:#D7D2C7;
+--c-accent:#624D2C;
+--c-info:#23518C;
+--c-success:#146246;
+--c-warning:#805000;
+--c-error:#A72C41;
+--c-hover:#EEF3FA;
+--c-focus:#245A9C;
+--c-selected:#DFE9F8;
+--c-active:#D4E1F3;
+--c-disabled:#687181;
+  --body-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", "\41 \72 \69 \61 \6c ", sans-serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --font-size: 9pt;
+  --heading-size: 19pt;
+  --weight: 700;
+  --line: 1.2;
+  --tracking: 0px;
+  --inset: 26px;
+  --gx: 5.8500000000000005px;
+  --gy: 3.25px;
+  --gap: 7.800000000000001px;
+  --row: 13.65px;
+  --head: 15.600000000000001px;
+  --radius: 0px;
+  --shadow: 0px;
+  --rule: 1px;
+  --vertical-rule: 0px;
+  --cell-min: 66px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-compact {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+
+.theme-dark {
+--c-background:#111521;
+--c-surface:#1A2030;
+--c-table:#202739;
+--c-header-background:#2E3952;
+--c-header-text:#F6F8FC;
+--c-even:#242C40;
+--c-odd:#202739;
+--c-text:#E9EEF7;
+--c-secondary:#C0CBE0;
+--c-border:#677795;
+--c-divider:#43516D;
+--c-accent:#B0C7FF;
+--c-info:#A9CAFF;
+--c-success:#9DE9BF;
+--c-warning:#FFDB9C;
+--c-error:#FFB6C0;
+--c-hover:#303B54;
+--c-focus:#B0C7FF;
+--c-selected:#344362;
+--c-active:#3B4A69;
+--c-disabled:#B0BCD0;
+  --body-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", "\41 \72 \69 \61 \6c ", sans-serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --font-size: 10.5pt;
+  --heading-size: 25pt;
+  --weight: 700;
+  --line: 1.45;
+  --tracking: 0px;
+  --inset: 26px;
+  --gx: 14px;
+  --gy: 10px;
+  --gap: 20px;
+  --row: 32px;
+  --head: 36px;
+  --radius: 7px;
+  --shadow: 0px;
+  --rule: 1px;
+  --vertical-rule: 0px;
+  --cell-min: 85px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-dark {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+
+.theme-editorial {
+--c-background:#F1ECE3;
+--c-surface:#FFFCF7;
+--c-table:#FFFCF7;
+--c-header-background:#F1E9DC;
+--c-header-text:#382B25;
+--c-even:#FCF7EF;
+--c-odd:#FFFCF7;
+--c-text:#342B27;
+--c-secondary:#67554B;
+--c-border:#CBD0D8;
+--c-divider:#DFD0BB;
+--c-accent:#814531;
+--c-info:#23518C;
+--c-success:#146246;
+--c-warning:#805000;
+--c-error:#A72C41;
+--c-hover:#EEF3FA;
+--c-focus:#245A9C;
+--c-selected:#DFE9F8;
+--c-active:#D4E1F3;
+--c-disabled:#687181;
+  --body-font: "\44 \65 \6a \61 \56 \75 \20 \53 \65 \72 \69 \66 ", "\47 \65 \6f \72 \67 \69 \61 ", serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \65 \72 \69 \66 ", "\47 \65 \6f \72 \67 \69 \61 ", serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --font-size: 10pt;
+  --heading-size: 29pt;
+  --weight: 700;
+  --line: 1.55;
+  --tracking: 0.3px;
+  --inset: 34px;
+  --gx: 15px;
+  --gy: 12px;
+  --gap: 27px;
+  --row: 36px;
+  --head: 36px;
+  --radius: 0px;
+  --shadow: 0px;
+  --rule: 1px;
+  --vertical-rule: 0px;
+  --cell-min: 85px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-editorial {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+
+.theme-enterprise {
+--c-background:#E7EEF5;
+--c-surface:#FFFFFF;
+--c-table:#FFFFFF;
+--c-header-background:#183351;
+--c-header-text:#FFFFFF;
+--c-even:#F5F8FB;
+--c-odd:#FFFFFF;
+--c-text:#23262D;
+--c-secondary:#515767;
+--c-border:#CBD0D8;
+--c-divider:#CDD9E4;
+--c-accent:#245A88;
+--c-info:#23518C;
+--c-success:#146246;
+--c-warning:#805000;
+--c-error:#A72C41;
+--c-hover:#EEF3FA;
+--c-focus:#245A9C;
+--c-selected:#DFE9F8;
+--c-active:#D4E1F3;
+--c-disabled:#687181;
+  --body-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", "\41 \72 \69 \61 \6c ", sans-serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --font-size: 10pt;
+  --heading-size: 24pt;
+  --weight: 700;
+  --line: 1.45;
+  --tracking: 0.2px;
+  --inset: 26px;
+  --gx: 13px;
+  --gy: 9px;
+  --gap: 20px;
+  --row: 32px;
+  --head: 36px;
+  --radius: 0px;
+  --shadow: 0px;
+  --rule: 1px;
+  --vertical-rule: 0px;
+  --cell-min: 85px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-enterprise {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+
+.theme-minimal {
+--c-background:#F5F5F4;
+--c-surface:#FFFFFF;
+--c-table:#FFFFFF;
+--c-header-background:#F3F4F6;
+--c-header-text:#20252D;
+--c-even:#FFFFFF;
+--c-odd:#FFFFFF;
+--c-text:#23262D;
+--c-secondary:#515767;
+--c-border:#CBD0D8;
+--c-divider:#E0E3E8;
+--c-accent:#315A8A;
+--c-info:#23518C;
+--c-success:#146246;
+--c-warning:#805000;
+--c-error:#A72C41;
+--c-hover:#EEF3FA;
+--c-focus:#245A9C;
+--c-selected:#DFE9F8;
+--c-active:#D4E1F3;
+--c-disabled:#687181;
+  --body-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", "\41 \72 \69 \61 \6c ", sans-serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --font-size: 10pt;
+  --heading-size: 25pt;
+  --weight: 700;
+  --line: 1.45;
+  --tracking: 0px;
+  --inset: 26px;
+  --gx: 15px;
+  --gy: 11px;
+  --gap: 24px;
+  --row: 32px;
+  --head: 36px;
+  --radius: 0px;
+  --shadow: 0px;
+  --rule: 1px;
+  --vertical-rule: 0px;
+  --cell-min: 85px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-minimal {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+
+.theme-modern-saas {
+--c-background:#F0EEFC;
+--c-surface:#FFFFFF;
+--c-table:#FFFFFF;
+--c-header-background:#EBE6FC;
+--c-header-text:#322551;
+--c-even:#FFFFFF;
+--c-odd:#FFFFFF;
+--c-text:#23262D;
+--c-secondary:#515767;
+--c-border:#CBD0D8;
+--c-divider:#EBE5F5;
+--c-accent:#6342AD;
+--c-info:#23518C;
+--c-success:#146246;
+--c-warning:#805000;
+--c-error:#A72C41;
+--c-hover:#F5F0FF;
+--c-focus:#6342AD;
+--c-selected:#F1E7FF;
+--c-active:#E5D8FC;
+--c-disabled:#687181;
+  --body-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", "\41 \72 \69 \61 \6c ", sans-serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --font-size: 10.5pt;
+  --heading-size: 27pt;
+  --weight: 700;
+  --line: 1.45;
+  --tracking: 0px;
+  --inset: 26px;
+  --gx: 14px;
+  --gy: 10px;
+  --gap: 22px;
+  --row: 32px;
+  --head: 36px;
+  --radius: 14px;
+  --shadow: 16px;
+  --rule: 1px;
+  --vertical-rule: 0px;
+  --cell-min: 85px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-modern-saas {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+
+.theme-spreadsheet {
+--c-background:#EDF2ED;
+--c-surface:#FFFFFF;
+--c-table:#FFFFFF;
+--c-header-background:#DFEBDE;
+--c-header-text:#193C2C;
+--c-even:#FFFFFF;
+--c-odd:#FFFFFF;
+--c-text:#23262D;
+--c-secondary:#515767;
+--c-border:#B8C8B8;
+--c-divider:#B8C8B8;
+--c-accent:#23633D;
+--c-info:#23518C;
+--c-success:#146246;
+--c-warning:#805000;
+--c-error:#A72C41;
+--c-hover:#EEF3FA;
+--c-focus:#245A9C;
+--c-selected:#E0EEDC;
+--c-active:#D4E1F3;
+--c-disabled:#687181;
+  --body-font: "\4c \69 \62 \65 \72 \61 \74 \69 \6f \6e \20 \53 \61 \6e \73 ", "\41 \72 \69 \61 \6c ", sans-serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --font-size: 10pt;
+  --heading-size: 20pt;
+  --weight: 700;
+  --line: 1.25;
+  --tracking: 0px;
+  --inset: 26px;
+  --gx: 8px;
+  --gy: 5px;
+  --gap: 20px;
+  --row: 24px;
+  --head: 28px;
+  --radius: 0px;
+  --shadow: 0px;
+  --rule: 1px;
+  --vertical-rule: 1px;
+  --cell-min: 85px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-spreadsheet {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+
+.theme-zebra {
+--c-background:#EAEFF7;
+--c-surface:#FFFFFF;
+--c-table:#FFFFFF;
+--c-header-background:#283F62;
+--c-header-text:#FFFFFF;
+--c-even:#EAF1FC;
+--c-odd:#FFFFFF;
+--c-text:#23262D;
+--c-secondary:#515767;
+--c-border:#CBD0D8;
+--c-divider:#D8E4F7;
+--c-accent:#365C96;
+--c-info:#23518C;
+--c-success:#146246;
+--c-warning:#805000;
+--c-error:#A72C41;
+--c-hover:#EEF3FA;
+--c-focus:#245A9C;
+--c-selected:#DFE9F8;
+--c-active:#D4E1F3;
+--c-disabled:#687181;
+  --body-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", "\41 \72 \69 \61 \6c ", sans-serif;
+  --heading-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --numeric-font: "\44 \65 \6a \61 \56 \75 \20 \53 \61 \6e \73 ", sans-serif;
+  --font-size: 10.5pt;
+  --heading-size: 23pt;
+  --weight: 700;
+  --line: 1.45;
+  --tracking: 0px;
+  --inset: 26px;
+  --gx: 13px;
+  --gy: 10px;
+  --gap: 20px;
+  --row: 32px;
+  --head: 36px;
+  --radius: 0px;
+  --shadow: 0px;
+  --rule: 1px;
+  --vertical-rule: 0px;
+  --cell-min: 85px;
+  --cell-max: 520px;
+  --vertical-align: middle;
+  --wrap: pre-wrap;
+}
+@media print { @page {
+  size: A4 portrait;
+  margin: 18mm 15mm 18mm 15mm ;
+}
+.theme-zebra {
+}
+body { background: white; }
+.document { padding: 0; margin: 0; }
+.table-region { overflow: visible; }
+table { break-inside: auto; }
+thead { display: table-header-group; }
+.no-repeat thead { display: table-row-group; }
+tr { break-inside: avoid; }
+.group-row { break-after: avoid; }
+td, th { white-space: pre-wrap; overflow-wrap: anywhere; }
+h1, h2, h3, caption { break-after: avoid; }
+.page-break { break-after: page; }
+.controls, .catalog nav, button span { display: none; }
+button { font: inherit; color: inherit; background: none; text-align: inherit; border: none; padding: 0; }
+.page-header .picture { max-height: 12mm; }
+}
+</style>
+</head>
+<body class="theme-analytical catalog">
+<header class="catalog-intro">
+  <p class="catalog-label">TABLE DOCUMENT STYLER / 01</p>
+  <h1>One dataset. Ten treatments.</h1>
+  <p>Compare density, typography, grouping and status treatments with the same records.</p>
+  <nav aria-label="Styles"><a href="#analytical">analytical</a><a href="#bordered">bordered</a><a href="#compact">compact</a><a href="#dark">dark</a><a href="#editorial">editorial</a><a href="#enterprise">enterprise</a><a href="#minimal">minimal</a><a href="#modern-saas">modern-saas</a><a href="#spreadsheet">spreadsheet</a><a href="#zebra">zebra</a></nav>
+</header>
+<article id="analytical" class="document theme-analytical align-left">
+<h2 class="specimen-label">1 / analytical</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="table-region" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved"><span class="status state-success" title="success">Approved</span></td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending"><span class="status state-warning" title="warning">Pending</span></td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review"><span class="status state-warning" title="warning">Review</span></td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid"><span class="status state-success" title="success">Paid</span></td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft"><span class="status state-info" title="info">Draft</span></td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<article id="bordered" class="document theme-bordered align-left">
+<h2 class="specimen-label">2 / bordered</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="table-region" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved">Approved</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending">Pending</td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review">Review</td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid">Paid</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft">Draft</td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<article id="compact" class="document theme-compact align-left">
+<h2 class="specimen-label">3 / compact</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="table-region" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved">Approved</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending">Pending</td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review">Review</td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid">Paid</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft">Draft</td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<article id="dark" class="document theme-dark align-left">
+<h2 class="specimen-label">4 / dark</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="table-region" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved"><span class="status state-success" title="success">Approved</span></td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending"><span class="status state-warning" title="warning">Pending</span></td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review"><span class="status state-warning" title="warning">Review</span></td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid"><span class="status state-success" title="success">Paid</span></td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft"><span class="status state-info" title="info">Draft</span></td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<article id="editorial" class="document theme-editorial align-left">
+<h2 class="specimen-label">5 / editorial</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="table-region" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved">Approved</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending">Pending</td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review">Review</td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid">Paid</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft">Draft</td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<article id="enterprise" class="document theme-enterprise align-left">
+<h2 class="specimen-label">6 / enterprise</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="table-region" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved"><span class="status state-success" title="success">Approved</span></td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending"><span class="status state-warning" title="warning">Pending</span></td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review"><span class="status state-warning" title="warning">Review</span></td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid"><span class="status state-success" title="success">Paid</span></td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft"><span class="status state-info" title="info">Draft</span></td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<article id="minimal" class="document theme-minimal align-left">
+<h2 class="specimen-label">7 / minimal</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="table-region" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved">Approved</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending">Pending</td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review">Review</td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid">Paid</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft">Draft</td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<article id="modern-saas" class="document theme-modern-saas align-left">
+<h2 class="specimen-label">8 / modern-saas</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="table-region sticky" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved"><span class="status state-success" title="success">Approved</span></td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending"><span class="status state-warning" title="warning">Pending</span></td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review"><span class="status state-warning" title="warning">Review</span></td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid"><span class="status state-success" title="success">Paid</span></td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft"><span class="status state-info" title="info">Draft</span></td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<article id="spreadsheet" class="document theme-spreadsheet align-left">
+<h2 class="specimen-label">9 / spreadsheet</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="controls">
+  <label>Filter rows
+    <input type="search" autocomplete="off">
+  </label>
+  <output aria-live="polite"></output>
+</div>
+<div class="table-region sticky" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved">Approved</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending">Pending</td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review">Review</td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid">Paid</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft">Draft</td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<article id="zebra" class="document theme-zebra align-left">
+<h2 class="specimen-label">10 / zebra</h2><h3>Operations ledger</h3><p class="subtitle">May–June 2026 · Portfolio review</p>  <div class="table-region" tabindex="0"
+     role="region" aria-label="Project register">
+<table class="">
+<caption>Project register</caption>    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:28.5714%">
+      <col style="width:20.4082%">
+    </colgroup>
+    <colgroup>
+      <col style="width:10.2041%">
+      <col style="width:14.2857%">
+      <col style="width:16.3265%">
+    </colgroup>
+  <thead>
+    <tr class="group-head">
+<th scope="colgroup" colspan="3">Projects</th><th scope="colgroup" colspan="3">Performance</th>    </tr>
+    <tr>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="0">ID <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="1">Project <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="2">Updated <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="3">Units <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="4">Net <span aria-hidden="true">↕</span></button>
+      </th>
+      <th scope="col" class="align-left">
+<button type="button" data-sort="5">Status <span aria-hidden="true">↕</span></button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">North</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0012">0012</td>
+      <td class="align-left"
+data-kind="text" data-value="La Estación
+Phase II">La Estación
+Phase II</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-18">2026-05-18</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="14">14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1280.50">$1,280.50</td>
+      <td class="align-left"
+data-kind="text" data-value="Approved">Approved</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0017">0017</td>
+      <td class="align-left"
+data-kind="text" data-value="Montaña Norte">Montaña Norte</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-05-22">2026-05-22</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="8">8</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="740.00">$740.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Pending">Pending</td>
+    </tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0024">0024</td>
+      <td class="align-left"
+data-kind="text" data-value="Línea Costera">Línea Costera</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-01">2026-06-01</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="5">5</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="-95.75"><span class="status state-error" title="error">-$95.75</span></td>
+      <td class="align-left"
+data-kind="text" data-value="Review">Review</td>
+    </tr>
+    <tr class="subtotal even" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="North subtotal">North subtotal</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="27">27</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="1924.75">$1,924.75</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="6">South</th></tr>
+    <tr class="" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0029">0029</td>
+      <td class="align-left"
+data-kind="text" data-value="Jardín Central">Jardín Central</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-08">2026-06-08</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="12">12</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="980.00">$980.00</td>
+      <td class="align-left"
+data-kind="text" data-value="Paid">Paid</td>
+    </tr>
+    <tr class=" even" data-row>
+      <td class="align-left"
+data-kind="text" data-value="0031">0031</td>
+      <td class="align-left"
+data-kind="text" data-value="Atelier Cañada">Atelier Cañada</td>
+      <td class="align-left"
+data-kind="date" data-value="2026-06-14">2026-06-14</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3">3</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="140.25">$140.25</td>
+      <td class="align-left"
+data-kind="text" data-value="Draft">Draft</td>
+    </tr>
+    <tr class="total" data-row data-summary>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-left"
+data-kind="text" data-value="Grand total">Grand total</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+      <td class="align-right numeric"
+data-kind="number" data-value="42">42</td>
+      <td class="align-right numeric"
+data-kind="number" data-value="3045.00">$3,045.00</td>
+      <td class="align-left"
+data-kind="text" data-value=""></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+</article>
+<script>function decimalParts(value) {
+  const [significand, exponent = "0"] = value.toLowerCase().split("e");
+  const [integer, fraction = ""] = significand.replace(/^[+-]/, "").split(".");
+  const significant = (integer + fraction).replace(/^0+/, "");
+  if (!significant) return {sign: 0, magnitude: 0n, digits: ""};
+  return {
+    sign: value.startsWith("-") ? -1 : 1,
+    magnitude: BigInt(significant.length - fraction.length) + BigInt(exponent),
+    digits: significant.replace(/0+$/, ""),
+  };
+}
+
+function compareDecimals(left, right) {
+  const a = decimalParts(left);
+  const b = decimalParts(right);
+  if (a.sign !== b.sign) return a.sign - b.sign;
+  if (a.magnitude !== b.magnitude) return a.sign * (a.magnitude < b.magnitude ? -1 : 1);
+  return a.digits === b.digits ? 0 : a.sign * (a.digits < b.digits ? -1 : 1);
+}
+
+for (const region of document.querySelectorAll(".table-region")) {
+  const table = region.querySelector("table");
+  const controls = region.previousElementSibling;
+  const language = document.documentElement.lang;
+  const collator = new Intl.Collator(language, {numeric: true, sensitivity: "base"});
+  const rows = [...table.querySelectorAll("[data-row]")];
+  const original = new Map(rows.map((row, index) => [row, index]));
+  if (controls?.classList.contains("controls")) {
+    const field = controls.querySelector("input");
+    const count = controls.querySelector("output");
+    field.addEventListener("input", () => {
+      const query = field.value.trim().toLocaleLowerCase(language);
+      let visible = 0;
+      for (const row of rows) {
+        if (row.hasAttribute("data-summary")) continue;
+        row.hidden = !row.textContent.toLocaleLowerCase(language).includes(query);
+        if (!row.hidden) visible++;
+      }
+      count.textContent = language.startsWith("es") ? `${visible} filas` : `${visible} rows`;
+    });
+  }
+  for (const button of table.querySelectorAll("[data-sort]")) {
+    button.addEventListener("click", () => {
+      const heading = button.closest("th");
+      const old = heading.getAttribute("aria-sort");
+      table.querySelector("[aria-sort]")?.removeAttribute("aria-sort");
+      for (const arrow of table.querySelectorAll("[data-sort] span")) arrow.textContent = "↕";
+      const direction = old === "ascending" ? -1 : old === "descending" ? 0 : 1;
+      if (direction) heading.setAttribute("aria-sort", direction === 1 ? "ascending" : "descending");
+      button.querySelector("span").textContent = direction === 1 ? "↑" : direction === -1 ? "↓" : "↕";
+      const index = Number(button.dataset.sort);
+      for (const body of table.tBodies) {
+        // Summary rows also delimit independent runs within a group.
+        let run = [];
+        const reorder = (anchor) => {
+          run.sort((left, right) => {
+            const a = left.cells[index].dataset;
+            const b = right.cells[index].dataset;
+            const comparison = a.kind === "number" && b.kind === "number"
+              ? compareDecimals(a.value, b.value)
+              : a.kind === "number" ? -1 : b.kind === "number" ? 1
+                : collator.compare(a.value, b.value);
+            return direction * comparison || original.get(left) - original.get(right);
+          });
+          for (const row of run) body.insertBefore(row, anchor);
+          run = [];
+        };
+        for (const row of [...body.rows]) {
+          if (row.hasAttribute("data-row") && !row.hasAttribute("data-summary")) run.push(row);
+          else reorder(row);
+        }
+        reorder(null);
+      }
+    });
+  }
+}
+</script></body>
+</html>

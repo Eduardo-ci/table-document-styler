@@ -1,0 +1,27 @@
+name: editorial
+colors:
+  background: "#F1ECE3"
+  surface: "#FFFCF7"
+  table: "#FFFCF7"
+  header_background: "#F1E9DC"
+  header_text: "#382B25"
+  text: "#342B27"
+  secondary: "#67554B"
+  even: "#FCF7EF"
+  odd: "#FFFCF7"
+  accent: "#814531"
+  divider: "#DFD0BB"
+typography:
+  font_family: "DejaVu Serif, Georgia, serif"
+  heading_family: "DejaVu Serif, Georgia, serif"
+  heading_size: 29
+  line_height: 1.55
+  letter_spacing: 0.3
+spacing:
+  margin: 34
+  cell_padding_horizontal: 15
+  cell_padding_vertical: 12
+  gap: 27
+  row_height: 36
+components:
+  grid: horizontal

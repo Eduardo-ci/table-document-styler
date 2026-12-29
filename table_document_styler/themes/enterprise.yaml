@@ -1,0 +1,17 @@
+name: enterprise
+colors:
+  background: "#E7EEF5"
+  header_background: "#183351"
+  header_text: "#FFFFFF"
+  accent: "#245A88"
+  even: "#F5F8FB"
+  divider: "#CDD9E4"
+typography:
+  heading_size: 24
+  letter_spacing: 0.2
+spacing:
+  cell_padding_horizontal: 13
+  cell_padding_vertical: 9
+components:
+  status_badges: true
+  grid: horizontal

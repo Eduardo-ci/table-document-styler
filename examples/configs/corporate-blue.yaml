@@ -1,0 +1,12 @@
+name: corporate-blue
+extends: enterprise
+colors:
+  header_background: "#1E3A5F"
+  header_text: "#FFFFFF"
+  accent: "#255CB5"
+typography:
+  font_family: "Arial, DejaVu Sans, sans-serif"
+  font_size: 11
+spacing:
+  cell_padding_horizontal: 12
+  cell_padding_vertical: 8

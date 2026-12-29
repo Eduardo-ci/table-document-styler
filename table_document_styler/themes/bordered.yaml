@@ -1,0 +1,16 @@
+name: bordered
+colors:
+  background: "#EFEEEA"
+  header_background: "#E5E0D6"
+  header_text: "#302820"
+  accent: "#704723"
+  border: "#A29A8C"
+  divider: "#A29A8C"
+typography:
+  font_family: "Liberation Sans, Arial, sans-serif"
+  heading_size: 22
+spacing:
+  cell_padding_horizontal: 10
+  cell_padding_vertical: 8
+components:
+  grid: full

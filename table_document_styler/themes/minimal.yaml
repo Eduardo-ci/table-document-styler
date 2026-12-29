@@ -1,0 +1,12 @@
+name: minimal
+colors:
+  accent: "#315A8A"
+  header_background: "#F3F4F6"
+typography:
+  heading_size: 25
+spacing:
+  cell_padding_horizontal: 15
+  cell_padding_vertical: 11
+  gap: 24
+components:
+  grid: horizontal

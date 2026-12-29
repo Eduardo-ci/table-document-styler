@@ -1,0 +1,24 @@
+name: modern-saas
+colors:
+  background: "#F0EEFC"
+  header_background: "#EBE6FC"
+  header_text: "#322551"
+  accent: "#6342AD"
+  focus: "#6342AD"
+  hover: "#F5F0FF"
+  selected: "#F1E7FF"
+  active: "#E5D8FC"
+  divider: "#EBE5F5"
+typography:
+  heading_size: 27
+  font_size: 10.5
+spacing:
+  cell_padding_horizontal: 14
+  cell_padding_vertical: 10
+  gap: 22
+components:
+  grid: horizontal
+  radius: 14
+  shadow: 16
+  sticky: true
+  status_badges: true

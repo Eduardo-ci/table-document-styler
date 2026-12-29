@@ -1,0 +1,142 @@
+{% macro picture(item) %}
+<img class="picture align-{{ item.alignment }}" src="{{ png_uri(item) }}"
+     alt="{{ item.alt }}" style="width:{{ item.width_mm }}mm">
+{% endmacro %}
+{% macro table(block, ctx) %}
+{% set grouped = block.groups and ctx.components.group_headers %}
+{% set sort = not pdf and block.has_header and ctx.feature('sort') %}
+{% set filter = not pdf and ctx.feature('filter') %}
+{% set sticky = not pdf and block.has_header and ctx.feature('sticky') %}
+{% if filter %}
+<div class="controls">
+  <label>{{ 'Filtrar filas' if locale.startswith('es') else 'Filter rows' }}
+    <input type="search" autocomplete="off">
+  </label>
+  <output aria-live="polite"></output>
+</div>
+{% endif %}
+<div class="table-region{% if sticky %} sticky{% endif %}"{% if not pdf %} tabindex="0"
+     role="region" aria-label="{{ block.name or ctx.document.title or
+     ('Datos tabulares' if locale.startswith('es') else 'Tabular data') }}"{% endif %}>
+<table class="{% if not ctx.feature('repeat_header') %}no-repeat{% endif %}">
+  {% if block.name %}<caption>{{ block.name }}</caption>{% endif %}
+  {% set proportions = widths(block, ctx.settings.table.auto_width) %}
+  {% if grouped %}
+    {% set pointer = namespace(index=0) %}
+    {% for group in block.groups %}
+    <colgroup>
+      {% for i in range(group.span) %}
+      <col style="width:{{ (proportions[pointer.index] * 100)|round(4) }}%">
+      {% set pointer.index = pointer.index + 1 %}
+      {% endfor %}
+    </colgroup>
+    {% endfor %}
+  {% else %}
+  <colgroup>
+    {% for weight in proportions %}<col style="width:{{ (weight * 100)|round(4) }}%">{% endfor %}
+  </colgroup>
+  {% endif %}
+  {% if block.has_header %}
+  <thead>
+    {% if grouped %}
+    <tr class="group-head">
+      {% for group in block.groups %}<th scope="colgroup" colspan="{{ group.span }}">{{ group.label }}</th>{% endfor %}
+    </tr>
+    {% endif %}
+    <tr>
+      {% for col in block.columns %}
+      <th scope="col" class="align-{{ col.alignment or 'left' }}">
+        {% if sort %}<button type="button" data-sort="{{ loop.index0 }}">{{ col.name }} <span aria-hidden="true">↕</span></button>
+        {% else %}{{ col.name }}{% endif %}
+      </th>
+      {% endfor %}
+    </tr>
+  </thead>
+  {% endif %}
+  <tbody>
+    {% for row in block.rows %}
+    {% if loop.index0 in block.row_groups %}
+    </tbody><tbody data-group>
+    <tr class="group-row"><th scope="rowgroup" colspan="{{ block.columns|length }}">{{ block.row_groups[loop.index0] }}</th></tr>
+    {% endif %}
+    {% set role = block.row_roles.get(loop.index0, '') %}
+    <tr class="{{ role }}{% if loop.index is even %} even{% endif %}" data-row{% if role %} data-summary{% endif %}>
+      {% for cell in row %}
+      {% set col = block.columns[loop.index0] %}
+      {% set status = state_for(block, loop.index0, cell, ctx.components.status_badges) %}
+      {% set sortkind, sortkey = sort_value(converted(cell, col)) %}
+      <td class="align-{{ alignment(cell, col, ctx.components.alignment) }}{% if sortkind == 'number' %} numeric{% endif %}"
+          {% if sort %}data-kind="{{ sortkind }}" data-value="{{ sortkey }}"{% endif %}>
+        {%- if status -%}
+        <span class="status state-{{ status }}"{% if not pdf %} title="{{ status }}"{% endif %}>{{ value_text(cell, col, ctx.settings.locale) }}</span>
+        {%- else -%}{{ value_text(cell, col, ctx.settings.locale) }}{%- endif -%}
+      </td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+{% macro blocks(items, ctx, level=2) %}
+{% for block in items %}
+  {% if block.columns is defined %}{{ table(block, ctx) }}
+  {% elif block.blocks is defined %}
+  <section>
+    {% if block.title %}<h{{ level }}>{{ block.title }}</h{{ level }}>{% endif %}
+    {{ blocks(block.blocks, ctx, [level + 1, 6]|min) }}
+  </section>
+  {% elif block.items is defined %}
+    {% if block.ordered %}<ol start="{{ block.start }}">{% else %}<ul>{% endif %}
+    {% for item in block.items %}<li>{{ item }}</li>{% endfor %}
+    {% if block.ordered %}</ol>{% else %}</ul>{% endif %}
+  {% elif block.png is defined %}{{ picture(block) }}
+  {% elif block.page is defined %}
+    {% if block.page %}<div class="page-break"></div>{% else %}<hr>{% endif %}
+  {% elif block.role == 'heading' %}<h{{ level }}>{{ block.text }}</h{{ level }}>
+  {% else %}<p class="{{ block.role }}">{{ block.text }}</p>
+  {% endif %}
+{% endfor %}
+{% endmacro %}
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ 'Table Document Styler · Style catalog' if catalog else
+          first.document.title or first.document.blocks[0].name|default('', true) or 'Table Document Styler' }}</title>
+{% if first.document.author %}<meta name="author" content="{{ first.document.author }}">{% endif %}
+<style>{{ css|safe }}</style>
+</head>
+<body class="theme-{{ first.style }}{% if catalog %} catalog{% endif %}">
+{% if catalog %}
+<header class="catalog-intro">
+  <p class="catalog-label">TABLE DOCUMENT STYLER / 01</p>
+  <h1>One dataset. Ten treatments.</h1>
+  <p>Compare density, typography, grouping and status treatments with the same records.</p>
+  <nav aria-label="Styles">{% for ctx in contexts %}<a href="#{{ ctx.style }}">{{ ctx.style }}</a>{% endfor %}</nav>
+</header>
+{% endif %}
+{% for ctx in contexts %}
+{% set doc = ctx.document %}
+<{{ 'article' if catalog else 'main' }} id="{{ ctx.style }}" class="document theme-{{ ctx.style }} align-{{ ctx.alignment }}">
+  {% if catalog %}<h2 class="specimen-label">{{ loop.index }} / {{ ctx.style }}</h2>{% endif %}
+  {% if doc.header or doc.logo %}
+  <header class="page-header{% if doc.logo %} logo-{{ doc.logo.alignment }}{% endif %}">
+    {% if doc.logo %}{{ picture(doc.logo) }}{% endif %}
+    {% if doc.header %}<p>{{ doc.header }}</p>{% endif %}
+  </header>
+  {% endif %}
+  {% if doc.title %}{% if catalog %}<h3>{{ doc.title }}</h3>{% else %}<h1>{{ doc.title }}</h1>{% endif %}{% endif %}
+  {% if doc.subtitle %}<p class="subtitle">{{ doc.subtitle }}</p>{% endif %}
+  {% if doc.description %}<p class="description">{{ doc.description }}</p>{% endif %}
+  {% if doc.author or doc.organization or doc.date %}
+  <p class="byline">{{ [doc.author, doc.organization, doc.date]|select|join(' · ') }}</p>
+  {% endif %}
+  {{ blocks(doc.blocks, ctx, 3 if catalog else 2) }}
+  {% if doc.footer %}<footer class="page-footer">{{ doc.footer }}</footer>{% endif %}
+</{{ 'article' if catalog else 'main' }}>
+{% endfor %}
+{% if not pdf and (catalog or first.feature('sort') or first.feature('filter')) %}<script>{{ script|safe }}</script>{% endif %}
+</body>
+</html>

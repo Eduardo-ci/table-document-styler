@@ -1,0 +1,33 @@
+name: dark
+colors:
+  background: "#111521"
+  surface: "#1A2030"
+  table: "#202739"
+  header_background: "#2E3952"
+  header_text: "#F6F8FC"
+  even: "#242C40"
+  odd: "#202739"
+  text: "#E9EEF7"
+  secondary: "#C0CBE0"
+  border: "#677795"
+  divider: "#43516D"
+  accent: "#B0C7FF"
+  info: "#A9CAFF"
+  success: "#9DE9BF"
+  warning: "#FFDB9C"
+  error: "#FFB6C0"
+  hover: "#303B54"
+  focus: "#B0C7FF"
+  selected: "#344362"
+  active: "#3B4A69"
+  disabled: "#B0BCD0"
+typography:
+  font_size: 10.5
+  heading_size: 25
+spacing:
+  cell_padding_horizontal: 14
+  cell_padding_vertical: 10
+components:
+  grid: horizontal
+  radius: 7
+  status_badges: true

@@ -1,0 +1,5 @@
+[
+  {"id":"0012","project":"La Estación","state":"Approved","net":1280.50,"team":{"region":"North","members":4}},
+  {"id":"0017","project":"Montaña Norte","state":"Pending","net":740.00,"team":{"region":"North","members":2}},
+  {"id":"0024","project":"Línea Costera","state":"Draft","net":null,"team":{"region":"South","members":3}}
+]

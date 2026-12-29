@@ -1,0 +1,37 @@
+input: ../input/ventas.csv
+output: ../output/informe_configurado.pdf
+style: analytical
+locale: es-AR
+document:
+  title: Informe de ventas
+  subtitle: Cierre de marzo
+  author: Departamento Administrativo
+  organization: La Estación
+  introduction: "Importes y estados de los registros del período."
+  header:
+    text: Informe de gestión
+    logo: ../input/logo.png
+    logo_position: right
+    logo_alt: Marca de La Estación
+  footer:
+    text: Documento interno
+    page_numbers: true
+  sections:
+    - title: Operaciones
+      blocks:
+        - { table: 1 }
+        - { separator: true }
+        - { note: "Importes expresados en dólares estadounidenses." }
+page:
+  size: A4
+  orientation: landscape
+  margins: { top: 22, right: 15, bottom: 18, left: 15 }
+table:
+  repeat_header: true
+  columns:
+    Importe: { kind: money, currency: USD, width: 14 }
+  groups:
+    - { label: Operación, span: 3 }
+    - { label: Seguimiento, span: 2 }
+  rules:
+    - { column: Importe, operator: lt, value: 0, state: error }
