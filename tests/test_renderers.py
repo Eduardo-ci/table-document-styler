@@ -11,6 +11,49 @@ from table_document_styler.core.style_engine import list_styles
 from table_document_styler.preview import preview
 
 
+def test_docx_crlf_uses_one_break_in_cells_and_prose(tmp_path):
+    source = tmp_path / "in.csv"
+    source.write_bytes('Name,Note\r\nMuñoz,"Uno\r\nDos"\r\n'.encode("utf-8"))
+    output = tmp_path / "out.docx"
+    convert(source, output, document={"introduction": "A\r\nB"})
+    doc = Document(output)
+    assert doc.paragraphs[0].text == "A\nB"
+    assert doc.tables[0].cell(1, 1).text == "Uno\nDos"
+
+
+def test_xlsx_multiple_images_keep_distinct_rows(tmp_path):
+    source = tmp_path / "in.csv"
+    source.write_text("ID\n001\n", encoding="utf-8")
+    image = tmp_path / "image.png"
+    Image.new("RGB", (80, 40)).save(image)
+    output = tmp_path / "out.xlsx"
+    convert(
+        source,
+        output,
+        document={
+            "header": {"logo": str(image)},
+            "sections": [
+                {
+                    "blocks": [
+                        {"image": str(image)},
+                        {"image": str(image)},
+                        {"page_break": True},
+                        {"paragraph": "After images"},
+                    ]
+                }
+            ],
+        },
+    )
+    book = load_workbook(output)
+    try:
+        sheet = book["Document"]
+        assert [picture.anchor._from.row for picture in sheet._images] == [0, 1, 2]
+        assert sheet.row_breaks.brk[0].id == 3
+        assert sheet["A4"].value == "After images"
+    finally:
+        book.close()
+
+
 @pytest.mark.parametrize("style", list_styles())
 @pytest.mark.parametrize("ext", ["html", "docx", "xlsx", "pdf"])
 def test_all_themes_with_real_renderers(tmp_path, style, ext):

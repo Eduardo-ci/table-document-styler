@@ -35,6 +35,11 @@ def font_name(value):
     return value.split(",")[0].strip().strip("'")
 
 
+def word_text(value):
+    # python-docx emits a break for each CR and LF, so a CRLF pair needs one LF.
+    return value.replace("\r\n", "\n")
+
+
 def add_picture(paragraph, item, max_width, max_height):
     paragraph.alignment = PARAGRAPH_ALIGN[item.alignment]
     shape = paragraph.add_run().add_picture(
@@ -51,7 +56,7 @@ def add_table(word, source, ctx):
     if len(source.columns) * 7 > page.width:
         raise StylerError("Table too wide for DOCX; use landscape, larger paper or XLSX.")
     if source.name:
-        word.add_paragraph(source.name, "Styler caption")
+        word.add_paragraph(word_text(source.name), "Styler caption")
     target = word.add_table(rows=0, cols=len(source.columns))
     target.autofit = False
     target.alignment = getattr(WD_TABLE_ALIGNMENT, ctx.alignment.upper())
@@ -110,7 +115,7 @@ def add_table(word, source, ctx):
         paragraph.style = "Styler cell"
         paragraph.alignment = PARAGRAPH_ALIGN[align]
         paragraph.paragraph_format.keep_with_next = keep
-        run = paragraph.add_run(value)
+        run = paragraph.add_run(word_text(value))
         run.bold = bold
         run.font.color.rgb = color(fg)
         if numeric:
@@ -199,7 +204,7 @@ def add_list(word, block):
     xml(xml(level, "pPr"), "ind", left=420, hanging=240)
     num_id = numbering.add_num(abstract_id).numId
     for item in block.items:
-        paragraph = word.add_paragraph(item, "Styler body")
+        paragraph = word.add_paragraph(word_text(item), "Styler body")
         properties = paragraph._p.get_or_add_pPr().get_or_add_numPr()
         properties.get_or_add_ilvl().val = 0
         properties.get_or_add_numId().val = num_id
@@ -257,17 +262,15 @@ def render(ctx, destination):
         if doc.logo:
             add_picture(header, doc.logo, page.width, min(10, page.margins[0] - 7))
         if doc.header:
-            (
-                section.header.add_paragraph(doc.header, "Styler margin")
-                if doc.logo
-                else header.add_run(doc.header)
-            )
+            if doc.logo:
+                header = section.header.add_paragraph(style="Styler margin")
+            header.add_run(word_text(doc.header))
     if doc.footer or ctx.page_numbers:
         if page.margins[2] < 8:
             raise StylerError("DOCX footers require at least 8 mm bottom margin.")
         footer = section.footer.paragraphs[0]
         footer.style = "Styler margin"
-        footer.add_run(doc.footer or "")
+        footer.add_run(word_text(doc.footer or ""))
         if ctx.page_numbers:
             footer.add_run("  " if doc.footer else "")
             xml(footer._p, "fldSimple", instr="PAGE")
@@ -278,7 +281,7 @@ def render(ctx, destination):
         (" · ".join(filter(None, [doc.author, doc.organization, doc.date])), "note"),
     ):
         if value:
-            word.add_paragraph(value, f"Styler {name}")
+            word.add_paragraph(word_text(value), f"Styler {name}")
 
     def blocks(items):
         for item in items:
@@ -287,11 +290,12 @@ def render(ctx, destination):
                 word.add_paragraph(style="Styler cell")
             elif isinstance(item, Paragraph):
                 word.add_paragraph(
-                    item.text, "Styler section" if item.role == "heading" else f"Styler {item.role}"
+                    word_text(item.text),
+                    "Styler section" if item.role == "heading" else f"Styler {item.role}",
                 )
             elif isinstance(item, Section):
                 if item.title:
-                    word.add_paragraph(item.title, "Styler section")
+                    word.add_paragraph(word_text(item.title), "Styler section")
                 blocks(item.blocks)
             elif isinstance(item, ListBlock):
                 add_list(word, item)

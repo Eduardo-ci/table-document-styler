@@ -11,16 +11,16 @@ from table_document_styler.core.models import ListBlock, Paragraph, tables
 from table_document_styler.readers.base import ReadOptions
 
 
-def test_csv_multiline_bom_delimiter_and_null_padding(tmp_path):
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+def test_csv_multiline_bom_delimiter_and_null_padding(tmp_path, newline):
     source = tmp_path / "source.csv"
-    source.write_text(
-        'ID;Fecha;Nota;Importe\n0007;2026-01-15;"Muñoz\nEspaña";12.30\n0008;;', encoding="utf-16"
-    )
+    csv = 'ID;Fecha;Nota;Importe\n0007;2026-01-15;"Muñoz\nEspaña";12.30\n0008;;'
+    source.write_bytes(csv.replace("\n", newline).encode("utf-16"))
     (table,) = tables(read_document(source, ReadOptions(delimiter=";")).blocks)
     assert [value.value for value in table.rows[0]] == [
         "0007",
         date(2026, 1, 15),
-        "Muñoz\nEspaña",
+        f"Muñoz{newline}España",
         Decimal("12.30"),
     ]
     assert table.rows[1][-1].value is None

@@ -5,7 +5,7 @@ import pytest
 from bs4 import BeautifulSoup
 from openpyxl import load_workbook
 
-from table_document_styler import StylerError, convert
+from table_document_styler import StylerError, __version__, convert
 from table_document_styler.cli import main
 
 
@@ -26,10 +26,11 @@ def test_cli_commands_and_dry_run(tmp_path, capsys):
     with pytest.raises(SystemExit) as error:
         main([*args, "--landscape", "--portrait"])
     assert error.value.code == 2
+    capsys.readouterr()
     with pytest.raises(SystemExit) as version:
         main(["--version"])
     assert version.value.code == 0
-    assert "0.1.0" in capsys.readouterr().out
+    assert capsys.readouterr().out.strip() == f"table-document-styler {__version__}"
 
 
 def test_cli_intro_file_overrides_config_with_paths(tmp_path):

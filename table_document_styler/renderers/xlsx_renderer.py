@@ -218,25 +218,34 @@ def render(ctx, destination):
         sheet.row_dimensions[row].height = min(409, image.height * 0.75 + 4)
 
     narrative = None
+    next_row = 1
 
     def prose():
-        nonlocal narrative
+        nonlocal narrative, next_row
         if narrative is None:
             narrative = new_sheet("Document")
             narrative.column_dimensions["A"].width = 95
+            next_row = 1
         return narrative
+
+    def append_prose():
+        nonlocal next_row
+        sheet = prose()
+        row = next_row
+        next_row += 1
+        return sheet, row
 
     def label(value, role="odd"):
         if not value:
             return
-        sheet = prose()
-        row = sheet.max_row + 1 if sheet["A1"].value is not None or sheet._images else 1
+        sheet, row = append_prose()
         styled(sheet.cell(row, 1), value, role, ctx.alignment)
         estimate = sum(max(1, (len(line) + 75) // 76) for line in value.split("\n"))
         sheet.row_dimensions[row].height = min(409, 16 * estimate + 4)
 
     if doc.logo:
-        picture(prose(), doc.logo, 1)
+        sheet, row = append_prose()
+        picture(sheet, doc.logo, row)
     label(doc.title, "header_background")
     for value in (doc.subtitle, doc.description, doc.author, doc.organization, doc.date):
         label(value)
@@ -363,15 +372,18 @@ def render(ctx, destination):
                 for index, entry in enumerate(item.items, item.start):
                     label(f"{index}. {entry}" if item.ordered else f"• {entry}")
             elif isinstance(item, Image):
-                sheet = prose()
-                picture(sheet, item, sheet.max_row + 1)
+                sheet, row = append_prose()
+                picture(sheet, item, row)
             elif isinstance(item, Break):
-                sheet = prose()
-                row = sheet.max_row
                 if item.page:
+                    sheet = prose()
+                    if next_row == 1:
+                        append_prose()
+                    row = next_row - 1
                     sheet.row_breaks.append(RowBreak(id=row))
                 else:
-                    styled(sheet.cell(row + 1, 1), "", "selected", "left")
+                    sheet, row = append_prose()
+                    styled(sheet.cell(row, 1), "", "selected", "left")
 
     blocks(doc.blocks)
     if not book.worksheets:

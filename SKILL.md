@@ -4,7 +4,7 @@ description: Transform tables, lists and structured datasets into professionally
 license: MIT
 compatibility: Requires Python 3.11+ and the local table-document-styler package. PDF also needs the pdf extra and the WeasyPrint native libraries.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Table Document Styler
